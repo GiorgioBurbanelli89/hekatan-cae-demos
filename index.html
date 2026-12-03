@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hekatan CAE · 4 ejemplos</title>
-<meta name="description" content="Gira el modelo, mueve la carga y lee los esfuerzos de von Mises en 4 ejemplos calculados con Hekatan CAE.">
-<meta property="og:title" content="Hekatan CAE · 4 ejemplos para probar">
+<title>Hekatan CAE · 6 ejemplos</title>
+<meta name="description" content="Gira el modelo, mueve la carga y lee los esfuerzos de von Mises en 6 ejemplos calculados con Hekatan CAE.">
+<meta property="og:title" content="Hekatan CAE · 6 ejemplos para probar">
 <meta property="og:description" content="Gira el modelo, mueve la carga y lee los esfuerzos de von Mises.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://giorgioburbanelli89.github.io/hekatan-cae-demos/portada.png">
@@ -45,14 +45,15 @@ footer{grid-area:f;border-top:1px solid var(--l);padding:8px 16px;font-size:13px
 <main id="vista"><div id="ley"><strong>Von Mises (MPa)</strong><div><i></i><span id="nums"></span></div></div><div id="tip" hidden></div><div id="estado" role="status">Cargando…</div></main>
 <aside>
   <h2 id="titulo"></h2><p id="txt"></p>
-  <div class="k"><div><span>Momento</span><b id="kM">–</b></div><div><span>Esfuerzo máximo</span><b id="kS">–</b></div></div>
+  <div class="k"><div><span id="lM">Momento</span><b id="kM">–</b></div><div><span id="lS">Esfuerzo máximo</span><b id="kS">–</b></div></div>
   <label><span class="r"><span>Paso de carga</span><span id="pasoTxt"></span></span><input id="paso" type="range" min="0" max="1" step="1" value="0"></label>
   <span id="kT"></span>
   <div class="b"><button id="play" aria-pressed="false">▶ Ver la carga</button><button id="vistaIni">Centrar</button></div>
   <canvas id="curva" aria-label="Curva de momento"></canvas>
   <label><span class="r"><span>Deformada</span><span id="escTxt">real</span></span><input id="esc" type="range" min="1" max="10" step="1" value="1"></label>
   <label class="m"><input id="malla" type="checkbox" checked> Mostrar la malla</label>
-  <p>Arrastra para girar y pasa el cursor (o toca) para leer el esfuerzo.</p>
+  <label class="m" id="verBarras" hidden><input id="barras" type="checkbox"> Ver las barras por dentro</label>
+  <p>Arrastra para girar y pasa el cursor (o toca) para leer el valor.</p>
 </aside>
 <footer><span>Resultados ya calculados con Hekatan CAE. Esta página los muestra; no recalcula.</span><span>En desarrollo · Hekatan Engineers</span><a href="https://www.youtube.com/@hekatanengineers">YouTube</a><a href="https://www.instagram.com/hekatancae/">Instagram</a></footer>
 <script src="./visor.min.js"></script>
