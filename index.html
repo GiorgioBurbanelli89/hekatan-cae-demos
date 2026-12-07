@@ -38,11 +38,26 @@ label{display:block}label .r{display:flex;justify-content:space-between;color:va
 .m{display:flex;gap:9px;align-items:center;min-height:32px}.m input{width:18px;height:18px;accent-color:var(--o)}
 footer{grid-area:f;border-top:1px solid var(--l);padding:8px 16px;font-size:13px;color:var(--s);display:flex;gap:4px 20px;flex-wrap:wrap}footer a{color:var(--a)}
 @media (max-width:820px){html,body{height:auto}body{display:block}header{padding:10px 12px}#casos{display:grid;grid-template-columns:1fr 1fr;width:100%}#casos button{padding:8px 6px}#vista{height:56svh;min-height:330px}aside{border-left:0;border-top:1px solid var(--l);overflow:visible;padding:14px 12px}#ley{left:8px;top:8px;padding:8px 10px}#ley div{height:140px}#ley strong{font-size:13px}}
+#ayudaBtn{margin-left:auto;background:transparent;border-color:var(--a);color:var(--a);font-weight:600}
+#guia{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .5s}
+#guia div{background:#0c1118e6;border:1px solid var(--o);border-radius:14px;padding:14px 18px;max-width:420px;box-shadow:0 8px 30px #0008}
+#guia b{color:var(--o)}#guia ul{margin:8px 0 0;padding-left:20px;color:var(--t)}#guia li{margin:4px 0}
+#guia.fuera{opacity:0}
+dialog#ayuda{max-width:min(620px,92vw);background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:14px;padding:20px 22px}
+dialog#ayuda::backdrop{background:#000a}dialog#ayuda h3{margin:0 0 8px;font:600 20px Georgia,serif;color:#fff3c4}
+dialog#ayuda h4{margin:14px 0 4px;color:var(--o)}dialog#ayuda p,dialog#ayuda li{color:var(--s)}dialog#ayuda ul{margin:4px 0;padding-left:20px}
+dialog#ayuda form{text-align:right;margin-top:14px}
+@media (max-width:820px){#ayudaBtn{margin-left:0}#guia div{max-width:88%;font-size:14px}}
 </style>
 </head>
 <body>
-<header><h1>Hekatan <b>CAE</b></h1><nav id="casos" role="tablist" aria-label="Ejemplos"></nav></header>
-<main id="vista"><div id="ley"><strong>Von Mises (MPa)</strong><div><i></i><span id="nums"></span></div></div><div id="tip" hidden></div><div id="estado" role="status">Cargando…</div></main>
+<header><h1>Hekatan <b>CAE</b></h1><nav id="casos" role="tablist" aria-label="Ejemplos"></nav><button id="ayudaBtn" type="button" aria-haspopup="dialog">? Cómo se usa</button></header>
+<main id="vista"><div id="ley"><strong>Von Mises (MPa)</strong><div><i></i><span id="nums"></span></div></div><div id="tip" hidden></div><div id="estado" role="status">Cargando…</div>
+<div id="guia" aria-hidden="true"><div><b>Así se usa:</b><ul>
+<li>🖱️ <b>Arrastra</b> para girar el modelo · <b>rueda</b> para acercar (en el celular: un dedo gira, dos dedos acercan)</li>
+<li>👆 <b>Pasa el cursor</b> (o toca) sobre la pieza para leer el esfuerzo de von Mises</li>
+<li>▶ <b>Ver la carga</b>: la pieza se carga paso a paso; o mueve el deslizador «Paso de carga»</li>
+<li>⬆️ Arriba: los <b>6 ejemplos</b>. Cada uno es una conexión o elemento distinto</li></ul></div></div></main>
 <aside>
   <h2 id="titulo"></h2><p id="txt"></p>
   <div class="k"><div><span id="lM">Momento</span><b id="kM">–</b></div><div><span id="lS">Esfuerzo máximo</span><b id="kS">–</b></div></div>
@@ -55,7 +70,21 @@ footer{grid-area:f;border-top:1px solid var(--l);padding:8px 16px;font-size:13px
   <label class="m" id="verBarras" hidden><input id="barras" type="checkbox"> Ver las barras por dentro</label>
   <p>Arrastra para girar y pasa el cursor (o toca) para leer el valor.</p>
 </aside>
+<dialog id="ayuda" aria-labelledby="ayudaTit"><h3 id="ayudaTit">Hekatan CAE · cómo usar esta página</h3>
+<p>Son <b>6 ejemplos reales</b> de conexiones y elementos de acero y hormigón, calculados con <b>Hekatan CAE</b> (programa de elementos finitos no lineales de Hekatan Engineers). Aquí ves sus resultados: cómo se deforma la pieza y dónde se concentran los esfuerzos mientras se carga.</p>
+<h4>Cambiar de ejemplo</h4><ul><li>Toca los botones de arriba: Conexión RBS, Tubo hueco HSS, Tubo relleno CFT, Sección I, Pernos de corte CFT y Viga de hormigón.</li></ul>
+<h4>Mover el modelo</h4><ul><li><b>Girar:</b> arrastra con el ratón o con un dedo.</li><li><b>Acercar:</b> rueda del ratón, o dos dedos en el celular.</li><li><b>Centrar:</b> el botón «Centrar» lo devuelve a la vista inicial.</li></ul>
+<h4>Leer los resultados</h4><ul><li><b>Colores:</b> esfuerzo de von Mises en MPa (escala a la izquierda: azul bajo, rojo alto).</li><li><b>Valor exacto:</b> pasa el cursor o toca un punto de la pieza.</li><li><b>Paso de carga:</b> el deslizador recorre la carga; ▶ «Ver la carga» la anima sola.</li><li><b>Curva:</b> fuerza o momento contra desplazamiento; toca la curva para ir a ese punto.</li><li><b>Deformada:</b> exagera la deformación para verla mejor (1 = real). «Mostrar la malla» enciende o apaga los elementos.</li></ul>
+<h4>Importante</h4><p>Los resultados ya vienen calculados: esta página los muestra, no recalcula. El cálculo se hace en Hekatan CAE (PC, navegador y celular).</p>
+<form method="dialog"><button>Entendido</button></form></dialog>
 <footer><span>Resultados ya calculados con Hekatan CAE. Esta página los muestra; no recalcula.</span><span>En desarrollo · Hekatan Engineers</span><a href="https://www.youtube.com/@hekatanengineers">YouTube</a><a href="https://www.instagram.com/hekatancae/">Instagram</a></footer>
 <script src="./visor.min.js"></script>
+<script>
+(function(){var g=document.getElementById("guia"),d=document.getElementById("ayuda"),v=document.getElementById("vista"),visto=false;
+try{visto=localStorage.getItem("hkDemoGuia")==="1"}catch(e){}
+function quitar(){if(g.classList.contains("fuera"))return;g.classList.add("fuera");setTimeout(function(){g.hidden=true},600);try{localStorage.setItem("hkDemoGuia","1")}catch(e){}}
+if(visto)g.hidden=true;else{["pointerdown","wheel"].forEach(function(t){v.addEventListener(t,quitar,{once:true,passive:true})});setTimeout(quitar,12000)}
+document.getElementById("ayudaBtn").addEventListener("click",function(){if(d.showModal)d.showModal();else d.setAttribute("open","")});})();
+</script>
 </body>
 </html>
