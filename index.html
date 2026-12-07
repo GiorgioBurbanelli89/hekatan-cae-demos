@@ -2,85 +2,78 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hekatan CAE · 6 ejemplos</title>
-<meta name="description" content="Gira el modelo, mueve la carga y lee los esfuerzos de von Mises en 6 ejemplos calculados con Hekatan CAE.">
-<meta property="og:title" content="Hekatan CAE · 6 ejemplos para probar">
-<meta property="og:description" content="Gira el modelo, mueve la carga y lee los esfuerzos de von Mises.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hekatan CAE · ejemplos</title>
+<meta name="description" content="Hekatan CAE con resultados ya calculados: 15 ejemplos, de la barra a tracción a la conexión RBS cíclica. Cambia el campo (von Mises, daño, contacto…), corta, oculta partes y recorre los pasos.">
+<meta property="og:title" content="Hekatan CAE · 15 ejemplos para probar">
+<meta property="og:description" content="La interfaz de Hekatan CAE con resultados ya calculados: campos, cortes, partes, pasos y curva.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://giorgioburbanelli89.github.io/hekatan-cae-demos/portada.png">
 <link rel="icon" href="./icono.png">
-<style>
-:root{--f:#0c1118;--p:#131b26;--l:#243040;--t:#e6edf3;--s:#9fb0c3;--o:#f0b429;--a:#38bdf8}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--f);color:var(--t);font:15px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
-body{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) 350px;grid-template-areas:"c c" "v p" "f f"}
-header{grid-area:c;display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--l)}
-h1{margin:0;font:600 22px Georgia,serif;color:#fff3c4;white-space:nowrap}h1 b{color:var(--a);font-weight:600}
-#casos{display:flex;gap:8px;flex-wrap:wrap}
-button{font:inherit;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:9px;padding:8px 14px;min-height:40px;cursor:pointer}
-button:hover{border-color:var(--s)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-#casos button[aria-selected=true]{background:var(--o);border-color:var(--o);color:#14100a;font-weight:600}
-#vista{grid-area:v;position:relative;min-width:0;min-height:0;overflow:hidden}#vista canvas{display:block;width:100%;height:100%;touch-action:none}
-#ley{position:absolute;left:14px;top:14px;background:#0c1118cc;border:1px solid var(--l);border-radius:10px;padding:10px 12px;pointer-events:none}
-#ley strong{display:block;font-size:14px;margin-bottom:8px}#ley div{display:flex;gap:10px;height:190px}
-#ley i{width:18px;border-radius:4px;background:linear-gradient(#f00,#ff0 25%,#0f0 50%,#0ff 75%,#00f)}
-#nums{display:flex;flex-direction:column;justify-content:space-between;font-weight:600;font-variant-numeric:tabular-nums;margin:-9px 0}
-#tip{position:absolute;background:#000d;border:1px solid var(--s);border-radius:7px;padding:3px 9px;font-weight:600;pointer-events:none;white-space:nowrap}
-#estado{position:absolute;inset:auto 14px 14px;margin:auto;width:fit-content;max-width:90%;background:var(--p);border:1px solid var(--l);border-radius:9px;padding:9px 14px}
-[hidden]{display:none!important}
-aside{grid-area:p;border-left:1px solid var(--l);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:14px}
-h2{margin:0;font-size:18px;line-height:1.3}p{margin:0;color:var(--s)}
-.k{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k div{background:var(--p);border:1px solid var(--l);border-radius:10px;padding:8px 12px}.k span{display:block;color:var(--s);font-size:13px}.k b{font-size:21px;font-variant-numeric:tabular-nums}
-#kT{color:var(--s);font-size:14px}#curva{width:100%;height:210px;flex:none;cursor:crosshair;touch-action:pan-y}
-label{display:block}label .r{display:flex;justify-content:space-between;color:var(--s);font-size:14px}input[type=range]{width:100%;height:28px;accent-color:var(--o);margin:0}
-.b{display:flex;gap:8px}.b button{flex:1}.b #play{background:var(--o);border-color:var(--o);color:#14100a;font-weight:600}
-.m{display:flex;gap:9px;align-items:center;min-height:32px}.m input{width:18px;height:18px;accent-color:var(--o)}
-footer{grid-area:f;border-top:1px solid var(--l);padding:8px 16px;font-size:13px;color:var(--s);display:flex;gap:4px 20px;flex-wrap:wrap}footer a{color:var(--a)}
-@media (max-width:820px){html,body{height:auto}body{display:block}header{padding:10px 12px}#casos{display:grid;grid-template-columns:1fr 1fr;width:100%}#casos button{padding:8px 6px}#vista{height:56svh;min-height:330px}aside{border-left:0;border-top:1px solid var(--l);overflow:visible;padding:14px 12px}#ley{left:8px;top:8px;padding:8px 10px}#ley div{height:140px}#ley strong{font-size:13px}}
-#ayudaBtn{margin-left:auto;background:transparent;border-color:var(--a);color:var(--a);font-weight:600}
-#guia{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .5s}
-#guia div{background:#0c1118e6;border:1px solid var(--o);border-radius:14px;padding:14px 18px;max-width:420px;box-shadow:0 8px 30px #0008}
-#guia b{color:var(--o)}#guia ul{margin:8px 0 0;padding-left:20px;color:var(--t)}#guia li{margin:4px 0}
-#guia.fuera{opacity:0}
-dialog#ayuda{max-width:min(620px,92vw);background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:14px;padding:20px 22px}
-dialog#ayuda::backdrop{background:#000a}dialog#ayuda h3{margin:0 0 8px;font:600 20px Georgia,serif;color:#fff3c4}
-dialog#ayuda h4{margin:14px 0 4px;color:var(--o)}dialog#ayuda p,dialog#ayuda li{color:var(--s)}dialog#ayuda ul{margin:4px 0;padding-left:20px}
-dialog#ayuda form{text-align:right;margin-top:14px}
-@media (max-width:820px){#ayudaBtn{margin-left:0}#guia div{max-width:88%;font-size:14px}}
-</style>
+<link rel="stylesheet" href="./visor.min.css">
 </head>
 <body>
-<header><h1>Hekatan <b>CAE</b></h1><nav id="casos" role="tablist" aria-label="Ejemplos"></nav><button id="ayudaBtn" type="button" aria-haspopup="dialog">? Cómo se usa</button></header>
-<main id="vista"><div id="ley"><strong>Von Mises (MPa)</strong><div><i></i><span id="nums"></span></div></div><div id="tip" hidden></div><div id="estado" role="status">Cargando…</div>
-<div id="guia" aria-hidden="true"><div><b>Así se usa:</b><ul>
-<li>🖱️ <b>Arrastra</b> para girar el modelo · <b>rueda</b> para acercar (en el celular: un dedo gira, dos dedos acercan)</li>
-<li>👆 <b>Pasa el cursor</b> (o toca) sobre la pieza para leer el esfuerzo de von Mises</li>
-<li>▶ <b>Ver la carga</b>: la pieza se carga paso a paso; o mueve el deslizador «Paso de carga»</li>
-<li>⬆️ Arriba: los <b>6 ejemplos</b>. Cada uno es una conexión o elemento distinto</li></ul></div></div></main>
-<aside>
-  <h2 id="titulo"></h2><p id="txt"></p>
-  <div class="k"><div><span id="lM">Momento</span><b id="kM">–</b></div><div><span id="lS">Esfuerzo máximo</span><b id="kS">–</b></div></div>
-  <label><span class="r"><span>Paso de carga</span><span id="pasoTxt"></span></span><input id="paso" type="range" min="0" max="1" step="1" value="0"></label>
-  <span id="kT"></span>
-  <div class="b"><button id="play" aria-pressed="false">▶ Ver la carga</button><button id="vistaIni">Centrar</button></div>
-  <canvas id="curva" aria-label="Curva de momento"></canvas>
-  <label><span class="r"><span>Deformada</span><span id="escTxt">real</span></span><input id="esc" type="range" min="1" max="10" step="1" value="1"></label>
-  <label class="m"><input id="malla" type="checkbox" checked> Mostrar la malla</label>
-  <label class="m" id="verBarras" hidden><input id="barras" type="checkbox"> Ver las barras por dentro</label>
-  <p>Arrastra para girar y pasa el cursor (o toca) para leer el valor.</p>
-</aside>
+<header id="barra">
+  <div id="marca"><span class="hk">Hekatan</span> <span class="cae">CAE</span></div>
+  <nav id="casos" aria-label="Ejemplos"></nav>
+  <button id="ayudaBtn" type="button" aria-haspopup="dialog">? Cómo se usa</button>
+</header>
+<main id="cuerpo">
+  <aside id="lado-panel" class="hoja">
+    <div class="hoja-tit">Vista <button class="cerrar-hoja" data-hoja="lado-panel" aria-label="Cerrar">✕</button></div>
+    <div id="tipo-an" class="tipo-an" hidden></div>
+    <div id="panel"></div>
+  </aside>
+  <section id="visor-caja">
+    <div id="viewer"></div>
+    <div id="vistas">
+      <button data-v="iso" title="Vista isométrica">Iso</button>
+      <button data-v="planta" title="Planta (desde arriba)">Planta</button>
+      <button data-v="frontal" title="Frontal (desde −Y)">Frente</button>
+      <button data-v="lateral" title="Lateral (desde +X)">Lado</button>
+      <button data-v="encuadrar" title="Encuadrar el modelo">⤢</button>
+    </div>
+    <div id="corte-barra" hidden>
+      <div class="cb-fila"><span class="cb-tit">Corte</span><button data-sec="no" title="Sin corte">Sin</button><button id="cb-medio" title="Corte a la mitad">½</button><button id="cb-cuarto" title="Corte en cuarto: quita un cuarto con 2 planos">¼</button><button data-sec="x" title="Plano YZ (corte en x)">X</button><button data-sec="y" title="Plano XZ (corte en y)">Y</button><button data-sec="z" title="Plano horizontal (corte en z)">Z</button><button id="cb-inv" title="Invertir el lado que se quita">⇄</button></div>
+      <div class="cb-fila" id="cb-fila2" hidden><input type="range" id="cb-pos" min="0" max="1000" value="500" aria-label="Posición del plano de corte"><span id="cb-lbl"></span></div>
+    </div>
+    <div id="leyenda" hidden></div>
+    <div id="tip" hidden></div>
+    <div id="cargando">Descargando resultados…</div>
+    <div id="guia" aria-hidden="true"><div><b>Así se usa:</b><ul>
+      <li>🖱️ <b>Arrastra</b> para girar · <b>rueda</b> para acercar (celular: un dedo gira, dos dedos acercan)</li>
+      <li>👆 <b>Pasa el cursor</b> (o toca) sobre la pieza para leer el valor</li>
+      <li>▶ o el deslizador de la gráfica: la carga paso a paso</li>
+      <li>⚙ <b>Ver</b>: elige el campo (von Mises, daño, contacto…); ✂ corta; 👁 oculta partes</li></ul></div></div>
+  </section>
+  <section id="zona-graf" hidden></section>
+  <aside id="lado-res" class="hoja">
+    <div class="hoja-tit">Resultados <button class="cerrar-hoja" data-hoja="lado-res" aria-label="Cerrar">✕</button></div>
+    <div id="res">
+      <div class="tarjeta"><h3 id="graf-tit">Gráfica</h3><canvas id="grafica"></canvas><div id="graf-tip" hidden></div>
+        <div id="nl-paso" hidden><button id="nl-play" aria-label="Animar los pasos" title="Animar los pasos">▶</button><input type="range" id="nl-slider" min="0" max="0" value="0" aria-label="Paso de carga"><span id="nl-lbl"></span></div></div>
+      <div class="tarjeta" id="info"><h2 id="titulo"></h2><p id="txt"></p><p id="ver"></p><a id="yt" href="#" target="_blank" rel="noopener" hidden>▶ Ver el video en YouTube</a>
+        <div class="botones" id="hojas"></div><p id="hojaNota" style="font-size:12px"></p>
+        <div class="pie">Resultados ya calculados con Hekatan CAE (Hekatan Engineers). Esta página los muestra con la misma interfaz, sin el motor de cálculo: no recalcula.</div></div>
+      <div class="tarjeta" id="tarj-ev" hidden><h3>Secuencia de falla (clic = ir al paso)</h3><ul id="eventos"></ul></div>
+      <div class="tarjeta"><h3>Resumen del paso</h3><table id="resumen"></table></div>
+      <div class="tarjeta" id="tarj-datos" hidden><h3>Datos del modelo (solo lectura)</h3><table id="datos"></table></div>
+      <div class="tarjeta"><h3>Verificación (Hekatan CAE)</h3><div id="verif">—</div></div>
+    </div>
+  </aside>
+</main>
+<nav id="barra-movil"><button data-hoja="lado-panel">⚙ Vista</button><button data-hoja="lado-res">📈 Resultados</button></nav>
 <dialog id="ayuda" aria-labelledby="ayudaTit"><h3 id="ayudaTit">Hekatan CAE · cómo usar esta página</h3>
-<p>Son <b>6 ejemplos reales</b> de conexiones y elementos de acero y hormigón, calculados con <b>Hekatan CAE</b> (programa de elementos finitos no lineales de Hekatan Engineers). Aquí ves sus resultados: cómo se deforma la pieza y dónde se concentran los esfuerzos mientras se carga.</p>
-<h4>Cambiar de ejemplo</h4><ul><li>Toca los botones de arriba: Conexión RBS, Tubo hueco HSS, Tubo relleno CFT, Sección I, Pernos de corte CFT y Viga de hormigón.</li></ul>
-<h4>Mover el modelo</h4><ul><li><b>Girar:</b> arrastra con el ratón o con un dedo.</li><li><b>Acercar:</b> rueda del ratón, o dos dedos en el celular.</li><li><b>Centrar:</b> el botón «Centrar» lo devuelve a la vista inicial.</li></ul>
-<h4>Leer los resultados</h4><ul><li><b>Colores:</b> esfuerzo de von Mises en MPa (escala a la izquierda: azul bajo, rojo alto).</li><li><b>Valor exacto:</b> pasa el cursor o toca un punto de la pieza.</li><li><b>Paso de carga:</b> el deslizador recorre la carga; ▶ «Ver la carga» la anima sola.</li><li><b>Curva:</b> fuerza o momento contra desplazamiento; toca la curva para ir a ese punto.</li><li><b>Deformada:</b> exagera la deformación para verla mejor (1 = real). «Mostrar la malla» enciende o apaga los elementos.</li></ul>
-<h4>Importante</h4><p>Los resultados ya vienen calculados: esta página los muestra, no recalcula. El cálculo se hace en Hekatan CAE (PC, navegador y celular).</p>
+<p>Es la interfaz de <b>Hekatan CAE</b> (elementos finitos no lineales de Hekatan Engineers) con <b>15 ejemplos ya calculados</b>, <b>ordenados de lo más básico a lo más avanzado</b>. Puedes ver todo lo que muestra el programa; lo único que no hace es recalcular (no trae el motor de cálculo).</p>
+<h4>Dos grupos de ejemplos</h4><ul><li><b>Serie Abaqus vs Hekatan CAE</b>: numerados como los videos (1, 2, 3, 3b, 6, 6b, 7, 7b) y la barra corroída cíclica. Empieza en una barra de un elemento y sube a contacto, soldadura y pernos. Cada uno dice cómo se verificó (Abaqus, OpenSees o la cuenta a mano) y enlaza el video si existe.</li><li><b>Conexiones y elementos</b>: placas base (sección I, tubo hueco, tubo relleno), pernos de corte en columna CFT, viga de hormigón armado y conexión RBS cíclica, también de menor a mayor complejidad.</li><li>En el celular cada fila de botones se desliza hacia los lados.</li></ul>
+<h4>Ver los resultados (panel «Vista», ⚙ en el celular)</h4><ul><li><b>Ver</b>: el campo en colores: von Mises, deformación plástica, daño del hormigón a tracción y compresión, fisuras, presión, apertura y deslizamiento del contacto… según el ejemplo.</li><li><b>Colores fijos, contorno, 12 bandas</b>, <b>escala de la deformada</b>, malla sin deformar, cargas y apoyos. Fisuras: abertura mínima y descascarado.</li></ul>
+<h4>Sobre el modelo</h4><ul><li><b>Girar</b>: arrastra. <b>Acercar</b>: rueda o dos dedos. <b>Iso, Planta, Frente, Lado, ⤢</b>: vistas y encuadre.</li><li><b>✂ Corte</b>: X, Y, Z, ½, ¼ y el deslizador para ver el interior.</li><li><b>👁 Partes</b>: ocultar, aislar o volver translúcida una parte (p. ej. el pedestal de hormigón).</li><li><b>Valor exacto</b>: pasa el cursor o toca la pieza. <b>📷 PNG</b>: guarda la vista.</li></ul>
+<h4>Pasos y curva</h4><ul><li>El deslizador bajo la gráfica recorre la carga; ▶ la anima. Toca la curva o la <b>secuencia de falla</b> para ir a ese paso.</li></ul>
+<h4>Comprobar a mano</h4><ul><li>«Cuenta a mano en Hekatan LISP» y «Abrir en Math Studio» abren la explicación del ejemplo con sus datos.</li></ul>
 <form method="dialog"><button>Entendido</button></form></dialog>
-<footer><span>Resultados ya calculados con Hekatan CAE. Esta página los muestra; no recalcula.</span><span>En desarrollo · Hekatan Engineers</span><a href="https://www.youtube.com/@hekatanengineers">YouTube</a><a href="https://www.instagram.com/hekatancae/">Instagram</a></footer>
 <script src="./visor.min.js"></script>
 <script>
-(function(){var g=document.getElementById("guia"),d=document.getElementById("ayuda"),v=document.getElementById("vista"),visto=false;
+(function(){var g=document.getElementById("guia"),d=document.getElementById("ayuda"),v=document.getElementById("visor-caja"),visto=false;
 try{visto=localStorage.getItem("hkDemoGuia")==="1"}catch(e){}
 function quitar(){if(g.classList.contains("fuera"))return;g.classList.add("fuera");setTimeout(function(){g.hidden=true},600);try{localStorage.setItem("hkDemoGuia","1")}catch(e){}}
 if(visto)g.hidden=true;else{["pointerdown","wheel"].forEach(function(t){v.addEventListener(t,quitar,{once:true,passive:true})});setTimeout(quitar,12000)}
